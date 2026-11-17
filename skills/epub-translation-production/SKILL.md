@@ -30,7 +30,7 @@ Reconcile expected source block IDs with accepted output IDs before assembling. 
 - EPUBCheck when available: retain the tool version and full report. An unavailable tool is not a pass.
 - Each report identifies the path and hash actually checked. A wrapper can verify identical hashes before and after an external validator.
 
-Use the [release-record template](references/release-record.json) when producing an edition. No validator bundled with this repository replaces EPUBCheck or your book-specific checks.
+Use the [release-record template](references/release-record.json) when producing an edition. An optional standalone [edition verifier](scripts/verify_epub_edition.py) checks OCF packaging, links, fragments, empty emphasis, and ordered block correspondence; see [edition verification](references/edition-verification.md). No validator bundled with this repository replaces EPUBCheck or your book-specific checks.
 
 ## Design and reading aloud
 
