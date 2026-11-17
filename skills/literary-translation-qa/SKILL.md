@@ -20,6 +20,8 @@ When a batch uses structured IDs, validate allowed IDs, missing entries, conflic
 
 Read the whole passage and enough adjacent material to identify agents, speakers, viewpoint, gender, modality, negation, sequence, physical actions, and cultural meaning. Idioms, titles, euphemisms, and spatial terms such as *first floor* require context and locale.
 
+For `sample` or `full` batch audits, separate high-recall semantic spotting (scalars, verb manner, modality, negation, referents, recurring labels) from strict adjudication using [error discovery](references/error-discovery.md) so subtle losses are caught without flooding the editor with preferences.
+
 Classify findings:
 
 - `error`: a supported semantic, grammatical, or formal distortion;
