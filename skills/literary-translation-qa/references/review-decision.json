@@ -1,29 +1,30 @@
 {
-  "finding_id": "example-001",
-  "scope": "excerpt",
-  "classification": "possible_issue",
-  "severity": "medium",
-  "confidence": "medium",
-  "source_language": "en",
-  "target_language": "ru",
-  "source_context": "",
-  "source_quote": "",
-  "target_before_full": "",
-  "target_quote": "",
-  "candidate_reason": "",
-  "candidate_text": "",
-  "decision": "defer",
-  "decision_reason": "",
-  "replacement": null,
-  "target_after_full": null,
-  "input_path": null,
-  "input_sha256": null,
-  "block_id": null,
-  "xpath": null,
-  "protected_tokens_before": [],
-  "protected_tokens_after": [],
-  "applied": false,
-  "application_result": null,
-  "artifact_sha256": null,
-  "post_apply_read": false
+  "input_sha256": "REPLACE_WITH_INPUT_FILE_SHA256",
+  "scope": "sample",
+  "findings": [
+    {
+      "finding_id": "example-001",
+      "block_id": "scene-1",
+      "classification": "error",
+      "severity": "major",
+      "confidence": "high",
+      "decision": "accept",
+      "source_quote": "A large crowd",
+      "target_quote": "Большинство людей",
+      "replacement": "Большая толпа",
+      "decision_reason": "Scalar inflation: a large crowd does not establish that most people were present."
+    },
+    {
+      "finding_id": "example-002",
+      "block_id": "scene-2",
+      "classification": "possible_issue",
+      "severity": "medium",
+      "confidence": "medium",
+      "decision": "defer",
+      "source_quote": "first floor",
+      "target_quote": "второй этаж",
+      "replacement": null,
+      "decision_reason": "British vs. American floor numbering remains unresolved until wider building layout context is checked."
+    }
+  ]
 }

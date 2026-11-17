@@ -13,6 +13,7 @@ Use only the fields useful for the current task. A short excerpt may need two se
 
 - Narrator, focalization, distance, tense, and shifts.
 - Sentence movement and rhythm; intentional plainness or intensity.
+- Reading feel and breath: what makes this author pleasurable and alive to read (cadence, sensory concreteness, colloquial energy, or deliberate restraint) versus translationese traps to avoid.
 - Character voices, forms of address, hesitation, social registers.
 - Recurring images, labels, refrains, names, and cultural references.
 - Poetry/drama priorities: meaning, sound, rhyme, lineation, typography, performance.

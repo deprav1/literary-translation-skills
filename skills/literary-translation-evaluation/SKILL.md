@@ -31,7 +31,7 @@ Record the exact source and target span for every gate failure. A severe failure
 
 ## Compare candidates
 
-Keep preference collection separate from diagnostic assessment: do not remove candidates because of a reviewer verdict before collecting the declared preference comparison. Use a blind pairwise choice when the question is reader preference: randomize A/B order, allow `tie` and `not enough context`, and reveal identities only after the choice. Add span notes for any material difference. For a scored review, use the six dimensions in [rubric.md](references/rubric.md): meaning and completeness, voice and viewpoint, context and continuity, imagery and rhythm, cultural and terminological fit, and target-language prose. A score is a compact summary of notes, never a substitute for them.
+Keep preference collection separate from diagnostic assessment: do not remove candidates because of a reviewer verdict before collecting the declared preference comparison. Use a blind pairwise choice when the question is reader preference: randomize A/B order, allow `tie` and `not enough context`, and reveal identities only after the choice. Add span notes for any material difference. For a scored review, use the six dimensions in [rubric.md](references/rubric.md): meaning and completeness, voice and viewpoint, context and continuity, imagery and rhythm, cultural and terminological fit, and target-language prose and reading flow. A score is a compact summary of notes, never a substitute for them.
 
 Prefer paragraph or scene context over sentence-only prompts. Keep the source, candidate texts, choice, difficult-choice flag, error spans, and reviewer comment together so later adjudication can inspect the same evidence.
 

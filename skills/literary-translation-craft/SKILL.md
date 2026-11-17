@@ -16,7 +16,7 @@ For a book, use the [long-work plan](references/long-work.md) and a short, sourc
 
 Work with connected passages and enough surrounding context. Preserve meaning, agents, modality, sequence, and literary effect. Natural target-language syntax may require reordering, idiomatic substitution, necessary explicitation, or compensation. Do not turn a difficult passage into a summary that drops actions, sensory details, qualifications, or the function of repetition.
 
-Keep voices distinct. A hesitant speaker should not become an eloquent explainer; administrative language should not become casual narration. Establish whether fragmentation, uncertainty, and repetition are intentional before smoothing them away.
+Keep voices distinct. A hesitant speaker should not become an eloquent explainer; administrative language should not become casual narration; spoken slang and occupational sociolect should not be sanitized into press-release prose ("false literariness"). Establish whether fragmentation, uncertainty, and repetition are intentional before smoothing them away. Do not attach melodramatic objects to deliberately bare verbs or insert dictionary glosses into narration or dialogue.
 
 For a difficult passage, inspect the connected scene and relevant decisions, then draft. A critique identifies a source quote, the current target span and a specific defect; it does not silently rewrite the text. Adjudicate the finding, change only what is justified, and reread the complete passage. Label self-review. Keep sound wording; an extra generic checklist or another full generation is not evidence of improvement. A short excerpt needs no separate review log.
 
@@ -28,9 +28,9 @@ For poetry and drama, choose explicit priorities: sense, image, sound, meter, rh
 
 ## Revise as translation and as writing
 
-Read once against the source for fidelity and once as target-language prose for rhythm, syntax, collocation, and voice. A beautiful sentence may still be wrong; a literal sentence may still distort the source.
+Read once against the source for fidelity and once aloud as target-language prose for rhythm, breath, lexical collocation, reading pleasure, and voice. A beautiful sentence may still be wrong; a literal sentence may still distort the source. Prose must feel natural and alive inside the author's register rather than flattened into generic smoothness or weighed down by translationese.
 
-Separate a demonstrated error, an uncertain reading, a valid alternative, and a stylistic preference. “I like this wording more” is not proof that the current wording fails. Any proposed change must explain its effect in the scene.
+Separate a demonstrated error, an uncertain reading, a valid alternative, and a stylistic preference. Distinguish intentional authorial texture (preserve) from unintended translationese friction—broken lexical collocations, contaminated idioms, heavy nominal or genitive chains, and calqued pronoun repetition—which are target-prose errors rather than taste. “I like this wording more” is not proof that the current wording fails. Any proposed change must explain its effect in the scene.
 
 For correction of a supported local error, request a replacement for the affected span and retain the rest of the draft. Widen the revision only when grammar or the demonstrated literary problem requires it. Skip an extra editor call when there is no actionable finding; keep unresolved readings open and retain earlier supported findings until actually resolved. Stylistic rewriting explicitly requested by the user remains a separate task.
 

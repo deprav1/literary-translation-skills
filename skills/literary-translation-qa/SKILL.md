@@ -20,14 +20,14 @@ When a batch uses structured IDs, validate allowed IDs, missing entries, conflic
 
 Read the whole passage and enough adjacent material to identify agents, speakers, viewpoint, gender, modality, negation, sequence, physical actions, and cultural meaning. Idioms, titles, euphemisms, and spatial terms such as *first floor* require context and locale.
 
-For `sample` or `full` batch audits, separate high-recall semantic spotting (scalars, verb manner, modality, negation, referents, recurring labels) from strict adjudication using [error discovery](references/error-discovery.md) so subtle losses are caught without flooding the editor with preferences.
+For `sample` or `full` batch audits, separate high-recall semantic spotting (scalars, verb manner, modality, negation, referents, recurring labels) and target-prose voice/readability checks from strict adjudication using [error discovery](references/error-discovery.md) so subtle losses and translationese friction are caught without flooding the editor with preferences.
 
 Classify findings:
 
-- `error`: a supported semantic, grammatical, or formal distortion;
+- `error`: a supported semantic, grammatical, formal, collocation, voice-register, or translationese-friction distortion (including sociolect sanitization, unrequested inline glosses, or invented melodramatic additions);
 - `possible_issue`: context or specialist knowledge is still insufficient;
 - `valid_alternative`: both choices are defensible; explain the trade-off;
-- `preference`: a matter of taste, with no required correction.
+- `preference`: a matter of taste between choices that both read naturally in the author's voice, with no required correction.
 
 Severity and confidence are different. A high-confidence model verdict is not automatic acceptance. A metaphor or explicit phrase is not an error merely because the source uses different words. Conversely, fluent summary does not excuse lost actions, sensory details, or refrains.
 

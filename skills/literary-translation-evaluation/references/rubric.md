@@ -21,13 +21,13 @@ Score 0–4 only after the gates:
 | Dimension | 0 | 2 | 4 |
 |---|---|---|---|
 | Meaning and completeness | unrelated or materially wrong | mixed fidelity with visible losses | complete and well-supported |
-| Voice and viewpoint | voice or focalization replaced | partly retained, partly flattened | distinct and controlled |
+| Voice and viewpoint | voice, register, or focalization replaced | partly retained, partly flattened or falsely "literarized" | distinct, authentic to speaker/author, and controlled |
 | Context and continuity | contradictions or unstable terms | some unresolved continuity | coherent with surrounding text |
 | Imagery and rhythm | effect routinely erased | some effects survive | effects recreated with justified changes |
 | Cultural and terminological fit | misleading or unresearched | defensible but uneven | researched and fit for context |
-| Target-language prose | unreadable or mechanical | understandable with awkward passages | natural without hiding source effects |
+| Target-language prose | unreadable, calqued, or broken collocations | understandable but slowed by translationese or heavy case chains | idiomatic, pleasurable flow in the author's voice without hiding source effects |
 
-Intermediate scores need notes. Do not average away a failed gate; report the gate separately from the mean.
+Intermediate scores need notes. Do not average away a failed gate; report the gate separately from the mean. High target-prose scores reward organic reading pleasure and breath *within* the work's own voice—not smoothing away intentional roughness, brevity, or dialect.
 
 Scores are optional and may be omitted when a dimension is unassessable. The record below illustrates fields, not a validation schema. Record gates per candidate and decisions per finding so one candidate's error cannot contaminate another's result.
 

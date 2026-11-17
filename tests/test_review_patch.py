@@ -132,6 +132,24 @@ class ReviewedLocalPatchTests(unittest.TestCase):
         self.assertEqual(actual, expected)
         self.assertEqual(len(result['application']['changed_blocks']), 2)
 
+    def test_decision_template_is_compatible_with_patch_helper(self):
+        template = json.loads(
+            (ROOT / 'skills/literary-translation-qa/references/review-decision.json').read_text(encoding='utf8')
+        )
+        pack = {
+            'blocks': [
+                {'id': 'scene-1', 'source': 'A large crowd waited outside.', 'target': 'Большинство людей ждало снаружи.'},
+                {'id': 'scene-2', 'source': 'He walked up to the first floor.', 'target': 'Он поднялся на второй этаж.'},
+            ]
+        }
+        digest = hashlib.sha256(encode(pack)).hexdigest()
+        template['input_sha256'] = digest
+        result = PATCH.apply_reviews(pack, template, digest)
+        self.assertEqual(result['blocks'][0]['target'], 'Большая толпа ждало снаружи.')
+        self.assertEqual(result['blocks'][1]['target'], 'Он поднялся на второй этаж.')
+        self.assertEqual(len(result['application']['applied']), 1)
+        self.assertEqual(len(result['application']['not_applied']), 1)
+
 
 if __name__ == '__main__':
     unittest.main()
