@@ -1,5 +1,31 @@
 # A practical literary translation workflow
 
+## Process map
+
+```mermaid
+flowchart LR
+  A["1. Scope & Brief"] --> B["2. Pilot & Draft (craft)"]
+  B --> C["3. Two-Stage Discovery (QA)"]
+  C --> D["4. Editorial Adjudication"]
+  D --> E["5. Exact Local Patch (apply_review_patch.py)"]
+  E --> F["6. Post-Apply Voice & Aloud Read"]
+  F --> G["7. Edition Build & Verify (verify_epub_edition.py)"]
+```
+
+For a runnable 5-block demonstration of stages 1–7, see [the end-to-end pipeline demo](../examples/pipeline-demo/README.md).
+
+## Scope matrix
+
+Scale artifacts and checks to the actual request instead of running a book pipeline on two paragraphs:
+
+| Request scope | Primary skills | Required artifacts | Skipped unless requested | Verification gate |
+|---|---|---|---|---|
+| **Chat excerpt** (1–3 paragraphs) | `craft`, optional `qa` | Inline context & prose notes | JSON logs, hashes, EPUB tools | Source alignment + aloud reading feel |
+| **Sample / short story** | `craft`, `qa` | Short brief, two-stage findings | Full-book passport, EPUB build | `apply_review_patch.py` if file-backed + aloud reread |
+| **Full book** | `craft`, `qa`, optional book profile | Versioned brief, glossary, `execution-record.json` | Premature CSS/EPUB passes | Chunk ID parity, continuity across boundaries, aloud reread |
+| **Translated EPUB release** | `epub-translation-production` | Accepted blocks JSON, `release-record.json` | Rewriting approved prose | `verify_epub_edition.py`, EPUBCheck, multi-viewport screenshots, reader TTS check |
+| **Blind evaluation study** | `literary-translation-evaluation` | Isolated contexts, `rubric.md` record | Unlogged reference exposure | Content/context/form gates before scores; masked pairwise choice |
+
 ## 1. Agree on the task
 
 Identify the source and target languages, edition, genre, audience, available context, and requested result. Distinguish an original text from an intermediary translation. An excerpt, a sample review, a full book, and an EPUB release are different scopes.
@@ -24,11 +50,13 @@ For chunked work, split on meaningful scene or paragraph boundaries, retaining e
 
 ## 4. Review in two directions
 
-**Source-based review:** actions, agents, facts, qualifications, chronology, spatial relations, cultural meaning, repetition, omissions, and additions.
+Apply the **dual editorial criterion**—fidelity to the source and natural reading pleasure inside the author's voice:
 
-**Target-language editing:** syntax, collocation, rhythm, paragraph movement, register, dialogue, and voice.
+**Source-based review:** actions, agents, facts, scalar quantities, verb manner, qualifications, chronology, spatial relations, cultural meaning, repetition, omissions, and additions.
 
-A smoother alternative is not automatically a correction. A literal alternative is not automatically more precise. Classify the issue and make the reasoning visible.
+**Target-language editing (aloud check):** syntax, lexical collocation (`сочетаемость`), rhythm, breath, dialogue sociolect, and voice authenticity. Distinguish intentional authorial roughness (preserve) from unintended translationese friction—false literariness sanitizing slang, inline dictionary glosses inside fiction, broken idioms, or heavy nominal/genitive chains—which are real defects rather than taste.
+
+A smoother alternative is not automatically a correction. A literal alternative is not automatically more precise. Classify the issue (`error`, `possible_issue`, `valid_alternative`, `preference`) and make the reasoning visible; for `sample` or `full` batches, use two-stage discovery ([error-discovery.md](../skills/literary-translation-qa/references/error-discovery.md)).
 
 For a comparison study, add [literary-translation-evaluation](../skills/literary-translation-evaluation/SKILL.md): apply content, context, and form gates first, then use blind pairwise choices or dimension notes. Keep the actual context, candidate identities, reviewer disagreements, and coverage with the result. Preference counts describe the tested set; they do not establish general literary quality.
 
@@ -65,7 +93,7 @@ These are collaboration practices, not an instruction to spawn parallel agents w
 
 A new edition gets a separate output path, an input/output hash link, and the exact accepted decision set. Technical checks must run against that output. A later stylesheet pass must not reconstruct the book from an older textual edition.
 
-Check reading order, navigation, all internal targets, notes, media, metadata, and meaningful emphasis. Inspect actual renders at narrow and wide widths and with larger text. Poetic columns require a deliberate adaptation, not a blanket CSS rule.
+Check reading order, navigation, all internal targets, notes, media, metadata, and meaningful emphasis. Run [verify_epub_edition.py](../skills/epub-translation-production/scripts/verify_epub_edition.py) against the built `.epub` and accepted blocks JSON (`--blocks`), then inspect actual renders at narrow and wide widths and with larger text. Poetic columns require a deliberate adaptation, not a blanket CSS rule.
 
 ## Evidence levels
 

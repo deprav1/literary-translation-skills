@@ -2,9 +2,12 @@
 
 ## 0.6.0 — 2026-11-17
 
-- Extended `validate.yml` CI to run `scripts/validate_site.py` and `node --test` on every push and pull request; added `site/tests/**` to `pages.yml` triggers.
+- Added voice authenticity, aloud reading-flow checks, lexical collocation (`сочетаемость`), sociolect preservation, and anti-false-literariness rules across `literary-translation-craft`, `literary-translation-qa`, and `literary-translation-evaluation` (`rubric.md`), plus aligned `review-decision.json` directly with `apply_review_patch.py`.
+- Added runnable end-to-end showcase `examples/pipeline-demo/` demonstrating brief, two-stage voice/semantic repair via `apply_review_patch.py`, and EPUB block verification via `verify_epub_edition.py`.
+- Organized `docs/WORKFLOW.md` with a process flowchart and scope matrix, and added unified `scripts/check_all.py` running all 9 verification stages (`--fast` / `--only`) plus CI integration in `validate.yml`.
+- Extended `validate.yml` CI to run `scripts/validate_site.py`, `node --test`, and frozen experiment replays on every push and pull request; added `site/tests/**` to `pages.yml` triggers.
 - Added standalone stdlib EPUB verifier `skills/epub-translation-production/scripts/verify_epub_edition.py` and `references/edition-verification.md` checking OCF/ZIP `mimetype`, OPF language/manifest/spine, XML IDs, internal `#fragment` links, empty emphasis/links, immutable `--source-epub` hashes, and ordered `--blocks` correspondence without claiming EPUBCheck or literary proof.
-- Added two-stage semantic discovery protocol `skills/literary-translation-qa/references/error-discovery.md` separating high-recall candidate spotting from independent adjudication.
+- Added two-stage semantic and prose-flow discovery protocol `skills/literary-translation-qa/references/error-discovery.md` separating high-recall candidate spotting from independent adjudication.
 - Added offline reader-vs-model statistics reporter `scripts/report_blind_stats.py` aggregating `/stats` JSON by work and surfacing model-flagged divergences.
 - Synchronized `docs/BLIND_TEST.md` to v6 (48 fragments, 44 vote-eligible), added `scripts/README.md` index (checked by tests), `docs/BOOK_PROFILES.md` local authoring guide, and `docs/solutions/` operational note.
 

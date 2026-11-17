@@ -27,3 +27,5 @@ jobs:
         run: python scripts/validate_site.py
       - name: Test frontend and worker voting logic
         run: node --test site/tests/logic.test.mjs backend/worker.test.js
+      - name: Replay frozen preregistered trials
+        run: python scripts/check_all.py --only eval_budget,eval_budget_repeat,eval_targeted,eval_sol_patch,eval_sol_guided

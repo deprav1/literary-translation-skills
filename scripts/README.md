@@ -9,6 +9,7 @@ This directory contains repository validators, blind-test corpus tools, and arch
 
 | Script | Purpose |
 |---|---|
+| [check_all.py](check_all.py) | Unified one-command runner for packaging, site, Python/Node tests, and frozen eval replays (`--fast` / `--only`) |
 | [validate.py](validate.py) | Validates skill metadata, standalone link boundaries, MIT notices, and repository hygiene |
 | [validate_site.py](validate_site.py) | Verifies the `blind-v6` corpus, generation records, HTML asset links, and `backend/catalog.js` parity |
 

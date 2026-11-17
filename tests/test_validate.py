@@ -67,6 +67,21 @@ class PackagingBehaviorTests(unittest.TestCase):
         ]
         self.assertEqual(missing, [], f'Unindexed scripts in scripts/README.md: {missing}')
 
+    def test_check_all_runs_selected_non_recursive_stages(self):
+        import json
+        import subprocess
+        import sys
+        proc = subprocess.run(
+            [sys.executable, str(ROOT / 'scripts' / 'check_all.py'), '--only', 'packaging,site_corpus'],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        report = json.loads(proc.stdout)
+        self.assertTrue(report['ok'])
+        self.assertEqual([s['stage'] for s in report['stages']], ['packaging', 'site_corpus'])
+
 
 if __name__ == '__main__':
     unittest.main()

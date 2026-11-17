@@ -52,8 +52,8 @@ Suggest changes only where you can explain their effect.
 
 | Skill | Use it for | What it adds |
 |---|---|---|
-| [literary-translation-craft](skills/literary-translation-craft/SKILL.md) | Translating or editing literary prose, poetry, or dialogue | A voice brief, scene context, functional fidelity, rhythm, recurring language, and justified transformations |
-| [literary-translation-qa](skills/literary-translation-qa/SKILL.md) | Assessing an excerpt, a sample, or a complete translation | Source-based findings, two-stage [error discovery](skills/literary-translation-qa/references/error-discovery.md), error vs preference classification, independent decisions, and exact local patching |
+| [literary-translation-craft](skills/literary-translation-craft/SKILL.md) | Translating or editing literary prose, poetry, or dialogue | A voice brief, scene context, functional fidelity, aloud reading flow, lexical collocation, and protection against false literariness |
+| [literary-translation-qa](skills/literary-translation-qa/SKILL.md) | Assessing an excerpt, a sample, or a complete translation | Source-based findings, two-stage [error discovery](skills/literary-translation-qa/references/error-discovery.md), voice/flow checks, independent decisions, and exact local patching |
 | [literary-translation-evaluation](skills/literary-translation-evaluation/SKILL.md) | Comparing candidates or designing a translation evaluation | Hard-failure gates, blind pairwise choice, compact dimensions, and explicit evidence limits |
 | [epub-translation-production](skills/epub-translation-production/SKILL.md) | Preparing or revising an EPUB | Immutable editions, precise text/markup checks, standalone [edition verification](skills/epub-translation-production/references/edition-verification.md), responsive typography, and traceable validation |
 
@@ -82,7 +82,7 @@ flowchart LR
 
 Each step has its own evidence. A delivered paragraph is not automatically reviewed. A reviewer's suggestion is not an accepted correction. A passing EPUBCheck report is not proof of literary quality. A browser screenshot is not a test of a reading app's TTS.
 
-Read the [full workflow](docs/WORKFLOW.md) for scope selection, decision records, checkpoints, and completion criteria.
+Read the [full workflow](docs/WORKFLOW.md) for the process map, scope matrix, decision records, checkpoints, and completion criteria, or try the [runnable end-to-end demo](examples/pipeline-demo/README.md).
 
 ## What makes these skills useful
 
@@ -137,7 +137,16 @@ tests/                           # Python behavior, packaging, EPUB, and stats-r
 
 ## Validate and contribute
 
+Run all 9 project gates (packaging, blind-test site, Python & Node tests, and all 5 frozen experiment replays) in one command:
+
 ```sh
+python scripts/check_all.py
+```
+
+Or run `--fast` (skipping archived experiment replays) or individual stages:
+
+```sh
+python scripts/check_all.py --fast
 python scripts/validate.py
 python scripts/validate_site.py
 python -m unittest discover -s tests -v

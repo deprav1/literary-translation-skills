@@ -40,8 +40,8 @@ npx skills add deprav1/literary-translation-skills --agent codex --skill literar
 
 | Навык | Задача |
 |---|---|
-| [literary-translation-craft](skills/literary-translation-craft/SKILL.md) | Художественный перевод, голос повествователя и персонажей, ритм, неоднозначность, повторы |
-| [literary-translation-qa](skills/literary-translation-qa/SKILL.md) | Независимая сверка, [поэтапный поиск ошибок](skills/literary-translation-qa/references/error-discovery.md) и точное применение принятых правок |
+| [literary-translation-craft](skills/literary-translation-craft/SKILL.md) | Художественный перевод, голос повествователя и персонажей, чтение вслух, сочетаемость, защита от «ложной литературности» |
+| [literary-translation-qa](skills/literary-translation-qa/SKILL.md) | Независимая сверка, [поэтапный поиск ошибок и сбоев голоса](skills/literary-translation-qa/references/error-discovery.md) и точное применение принятых правок |
 | [literary-translation-evaluation](skills/literary-translation-evaluation/SKILL.md) | Сравнение вариантов, слепой выбор, контрольные ошибки и компактная шкала с ограничениями |
 | [epub-translation-production](skills/epub-translation-production/SKILL.md) | Сборка точной редакции, [автономная проверка издания](skills/epub-translation-production/references/edition-verification.md), ссылки, вёрстка и границы TTS-проверки |
 | [amatka-literary-ru](skills/amatka-literary-ru/SKILL.md) | Необязательный профиль «Аматки»: называние как действие, сдержанный голос, предметные повторы |
@@ -67,13 +67,20 @@ npx skills add deprav1/literary-translation-skills --agent codex --skill literar
 - Подготовить EPUB с проверкой текста, разметки, навигации, ссылок и оформления на узком/широком экране.
 - Вести большой перевод с понятными checkpoint и непересекающимися областями работы.
 
-В репозитории есть [синтетические примеры](examples/README.md), [шаблон брифа](skills/literary-translation-craft/references/brief.md), [шаблон решения](skills/literary-translation-qa/references/review-decision.json) и [запись выпуска](skills/epub-translation-production/references/release-record.json).
+В репозитории есть [синтетические примеры](examples/README.md), [запускаемый сквозной кейс](examples/pipeline-demo/README.md), [матрица процессов](docs/WORKFLOW.md), [шаблон брифа](skills/literary-translation-craft/references/brief.md), [шаблон решения](skills/literary-translation-qa/references/review-decision.json) и [запись выпуска](skills/epub-translation-production/references/release-record.json).
 
 ## Проверка проекта
 
-Нужен Python 3.10+ (сторонние Python-пакеты не требуются) и Node.js 22+ для тестов сайта и Worker:
+Нужен Python 3.10+ (сторонние Python-пакеты не требуются) и Node.js 22+ для тестов сайта и Worker. Полная проверка всех 9 этапов (включая замороженные эксперименты) одной командой:
 
 ```sh
+python scripts/check_all.py
+```
+
+Быстрая проверка (`--fast`) или отдельные команды:
+
+```sh
+python scripts/check_all.py --fast
 python scripts/validate.py
 python scripts/validate_site.py
 python -m unittest discover -s tests -v
