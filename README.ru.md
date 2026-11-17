@@ -41,14 +41,14 @@ npx skills add deprav1/literary-translation-skills --agent codex --skill literar
 | Навык | Задача |
 |---|---|
 | [literary-translation-craft](skills/literary-translation-craft/SKILL.md) | Художественный перевод, голос повествователя и персонажей, ритм, неоднозначность, повторы |
-| [literary-translation-qa](skills/literary-translation-qa/SKILL.md) | Независимая сверка и отдельное решение по каждой предложенной правке |
+| [literary-translation-qa](skills/literary-translation-qa/SKILL.md) | Независимая сверка, [поэтапный поиск ошибок](skills/literary-translation-qa/references/error-discovery.md) и точное применение принятых правок |
 | [literary-translation-evaluation](skills/literary-translation-evaluation/SKILL.md) | Сравнение вариантов, слепой выбор, контрольные ошибки и компактная шкала с ограничениями |
-| [epub-translation-production](skills/epub-translation-production/SKILL.md) | Сборка точной редакции, ссылки, примечания, курсив, адаптивная вёрстка и границы TTS-проверки |
+| [epub-translation-production](skills/epub-translation-production/SKILL.md) | Сборка точной редакции, [автономная проверка издания](skills/epub-translation-production/references/edition-verification.md), ссылки, вёрстка и границы TTS-проверки |
 | [amatka-literary-ru](skills/amatka-literary-ru/SKILL.md) | Необязательный профиль «Аматки»: называние как действие, сдержанный голос, предметные повторы |
 | [ngai-gimmick-ru](skills/ngai-gimmick-ru/SKILL.md) | Необязательный профиль Сианн Нгай: эстетическая и марксистская терминология |
 | [blank-space-ru-translation](skills/blank-space-ru-translation/SKILL.md) | Необязательный профиль W. David Marx: культурная история, ирония и логика аргумента |
 
-Общие навыки не привязаны к одному исходному языку. Книжные профили ориентированы на русский перевод и содержат рабочие решения, а не официальный перевод или полный текст произведений.
+Общие навыки не привязаны к одному исходному языку. Книжные профили ориентированы на русский перевод и содержат рабочие решения, а не официальный перевод или полный текст произведений. Как сделать и проверить свой локальный профиль под отдельную книгу без изменения общего каталога — в [руководстве по книжным профилям](docs/BOOK_PROFILES.md).
 
 ## Принципы
 
@@ -71,14 +71,16 @@ npx skills add deprav1/literary-translation-skills --agent codex --skill literar
 
 ## Проверка проекта
 
-Нужен Python 3.10+, сторонние Python-пакеты не требуются:
+Нужен Python 3.10+ (сторонние Python-пакеты не требуются) и Node.js 22+ для тестов сайта и Worker:
 
 ```sh
 python scripts/validate.py
+python scripts/validate_site.py
 python -m unittest discover -s tests -v
+node --test site/tests/logic.test.mjs backend/worker.test.js
 ```
 
-Проверяются структура навыков, ссылки, переносимость и отсутствие случайных личных материалов. Это проверка пакета, а не литературный экзамен модели.
+Проверяются структура навыков, ссылки, переносимость, целостность корпуса/каталога голосования и отсутствие случайных личных материалов. Назначение всех скриптов в `scripts/` (включая замороженные по SHA-256 архивные эксперименты) описано в [карте скриптов](scripts/README.md), а оффлайн-сопоставление голосов читателей по произведениям с оценками модели делает [report_blind_stats.py](scripts/report_blind_stats.py). Это проверка пакета и артефактов, а не литературный экзамен модели.
 
 ## Terra и Luna для экономии
 

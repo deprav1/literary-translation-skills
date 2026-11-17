@@ -53,9 +53,9 @@ Suggest changes only where you can explain their effect.
 | Skill | Use it for | What it adds |
 |---|---|---|
 | [literary-translation-craft](skills/literary-translation-craft/SKILL.md) | Translating or editing literary prose, poetry, or dialogue | A voice brief, scene context, functional fidelity, rhythm, recurring language, and justified transformations |
-| [literary-translation-qa](skills/literary-translation-qa/SKILL.md) | Assessing an excerpt, a sample, or a complete translation | Source-based findings, error vs preference classification, independent decisions, and exact before/after blocks |
+| [literary-translation-qa](skills/literary-translation-qa/SKILL.md) | Assessing an excerpt, a sample, or a complete translation | Source-based findings, two-stage [error discovery](skills/literary-translation-qa/references/error-discovery.md), error vs preference classification, independent decisions, and exact local patching |
 | [literary-translation-evaluation](skills/literary-translation-evaluation/SKILL.md) | Comparing candidates or designing a translation evaluation | Hard-failure gates, blind pairwise choice, compact dimensions, and explicit evidence limits |
-| [epub-translation-production](skills/epub-translation-production/SKILL.md) | Preparing or revising an EPUB | Immutable editions, precise text/markup checks, links and notes, responsive typography, and traceable validation |
+| [epub-translation-production](skills/epub-translation-production/SKILL.md) | Preparing or revising an EPUB | Immutable editions, precise text/markup checks, standalone [edition verification](skills/epub-translation-production/references/edition-verification.md), responsive typography, and traceable validation |
 
 The craft, QA, and evaluation skills work with any stated source/target language pair. Russian examples are included. A skill never implies knowledge of an original language that the agent has not actually inspected.
 
@@ -67,7 +67,7 @@ The craft, QA, and evaluation skills work with any stated source/target language
 | [ngai-gimmick-ru](skills/ngai-gimmick-ru/SKILL.md) | Sianne Ngai: aesthetic judgment, Marxian terms, ambivalence, and quotation layers | Book-specific terminology does not override context |
 | [blank-space-ru-translation](skills/blank-space-ru-translation/SKILL.md) | W. David Marx: cultural history, argumentative qualifiers, irony, and title policy | A working editorial profile, not an endorsed edition |
 
-Install profiles individually when working on the corresponding book. They contain original editorial guidance and short terminology notes, **not chapters, full translations, or copyrighted book files**.
+Install profiles individually when working on the corresponding book. They contain original editorial guidance and short terminology notes, **not chapters, full translations, or copyrighted book files**. To author and validate your own local profile without editing the public catalog, see [docs/BOOK_PROFILES.md](docs/BOOK_PROFILES.md).
 
 ## The workflow
 
@@ -119,27 +119,32 @@ No model is mandated. Use the provider and tools the user selected; do not silen
 ```text
 skills/
   literary-translation-craft/     # craft instructions + brief/source notes
-  literary-translation-qa/        # review instructions + decision template
+  literary-translation-qa/        # review instructions + two-stage discovery + apply_review_patch.py
   literary-translation-evaluation/ # comparison and evaluation rubric
-  epub-translation-production/   # production instructions + release record
+  epub-translation-production/   # production instructions + release record + verify_epub_edition.py
   amatka-literary-ru/             # optional book profile
   ngai-gimmick-ru/                # optional book profile
   blank-space-ru-translation/     # optional book profile
-docs/                            # installation, workflow, sources
+docs/                            # installation, workflow, blind-test docs, book-profile guide
 examples/                        # synthetic examples and prompt recipes
-scripts/validate.py              # metadata, local links, portability checks
-tests/                           # validator behavior checks
-.github/                         # CI and issue templates
+site/                            # static blind-preference web pilot and research records
+backend/                         # Cloudflare Worker and D1 voting API
+evals/                           # frozen preregistered trials and replay records
+scripts/                         # validators, blind-stats reporter, locked eval scripts (see scripts/README.md)
+tests/                           # Python behavior, packaging, EPUB, and stats-report tests
+.github/                         # CI workflows, Pages deployment, and issue templates
 ```
 
 ## Validate and contribute
 
 ```sh
 python scripts/validate.py
+python scripts/validate_site.py
 python -m unittest discover -s tests -v
+node --test site/tests/logic.test.mjs backend/worker.test.js
 ```
 
-CI checks skill metadata, reference links, standalone installation portability, and repository hygiene. These checks **do not grade translation quality**. The examples document intended editorial behavior; no benchmark or human-quality score is claimed.
+CI checks skill metadata, reference links, standalone installation portability, blind-test catalog integrity, Worker voting logic, and repository hygiene. See [scripts/README.md](scripts/README.md) for which scripts are live utilities versus frozen preregistered artifacts, and `python scripts/report_blind_stats.py` for comparing offline vote snapshots against frozen model evaluations. These checks **do not grade translation quality**. The examples document intended editorial behavior; no benchmark or human-quality score is claimed.
 
 Contributions are welcome: concise guidance, small source-based examples, language-pair notes, and improvements to reader validation. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Use synthetic or appropriately licensed excerpts in issues and pull requests.
 

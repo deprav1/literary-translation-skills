@@ -59,6 +59,14 @@ class PackagingBehaviorTests(unittest.TestCase):
             self.assertFalse(report['ok'])
             self.assertTrue(any('must not be published' in error for error in report['errors']))
 
+    def test_scripts_readme_indexes_all_python_scripts(self):
+        readme = (ROOT / 'scripts' / 'README.md').read_text(encoding='utf8')
+        missing = [
+            path.name for path in sorted((ROOT / 'scripts').glob('*.py'))
+            if path.name not in readme
+        ]
+        self.assertEqual(missing, [], f'Unindexed scripts in scripts/README.md: {missing}')
+
 
 if __name__ == '__main__':
     unittest.main()

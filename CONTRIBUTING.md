@@ -8,12 +8,15 @@ Thank you for improving these skills. Useful contributions include a clearer dec
 2. Use a short synthetic, public-domain, or appropriately licensed source/target example.
 3. Explain the expected editorial decision and its limits. Do not equate a stylistic preference with a demonstrated error.
 4. Keep changes scoped. Avoid adding universal rules for one unusual sentence.
-5. Keep required references inside each skill directory; a copied skill must work by itself.
-6. Run:
+5. Keep required references inside each skill directory; a copied skill must work by itself. For your own book-specific instructions, use [docs/BOOK_PROFILES.md](docs/BOOK_PROFILES.md) rather than modifying the public catalog.
+6. Check [scripts/README.md](scripts/README.md) before modifying `scripts/` so locked preregistered eval scripts keep their SHA-256 digests intact.
+7. Run:
 
 ```sh
 python scripts/validate.py
+python scripts/validate_site.py
 python -m unittest discover -s tests -v
+node --test site/tests/logic.test.mjs backend/worker.test.js
 ```
 
 ## Documentation

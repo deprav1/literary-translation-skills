@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.0 — 2026-11-17
+
+- Extended `validate.yml` CI to run `scripts/validate_site.py` and `node --test` on every push and pull request; added `site/tests/**` to `pages.yml` triggers.
+- Added standalone stdlib EPUB verifier `skills/epub-translation-production/scripts/verify_epub_edition.py` and `references/edition-verification.md` checking OCF/ZIP `mimetype`, OPF language/manifest/spine, XML IDs, internal `#fragment` links, empty emphasis/links, immutable `--source-epub` hashes, and ordered `--blocks` correspondence without claiming EPUBCheck or literary proof.
+- Added two-stage semantic discovery protocol `skills/literary-translation-qa/references/error-discovery.md` separating high-recall candidate spotting from independent adjudication.
+- Added offline reader-vs-model statistics reporter `scripts/report_blind_stats.py` aggregating `/stats` JSON by work and surfacing model-flagged divergences.
+- Synchronized `docs/BLIND_TEST.md` to v6 (48 fragments, 44 vote-eligible), added `scripts/README.md` index (checked by tests), `docs/BOOK_PROFILES.md` local authoring guide, and `docs/solutions/` operational note.
+
+## 0.5.0 — 2026-10-31
+
+- Expanded the blind pilot to `blind-v6` (48 fragments, 44 vote-eligible) by adding 8 contemporary Cory Doctorow (2006) excerpts with CC BY-NC-SA 2.5 attribution and isolated Sol generation records.
+- Published preregistered evaluation series (`targeted-review-20261030`, `budget-translation-20261030` plus `replication-2`, `sol-micro-20261031`, and `sol-patch-20261031`) with deterministic replay validators.
+- Updated `literary-translation-craft`, `literary-translation-qa`, and `literary-translation-evaluation` around adjudicated local repairs, skipped zero-finding editor calls, full-route cost accounting, and added the standalone `apply_review_patch.py` helper inside `literary-translation-qa`.
+
 ## 0.4.0 — 2026-10-30
 
 - Regenerated all 120 AI candidates in eight fresh tool-disabled Sol sessions: short request, source-linked plan, four-scene pilot, calibration, craft draft, QA critique, adjudicated editing and frozen-output diagnostics.
