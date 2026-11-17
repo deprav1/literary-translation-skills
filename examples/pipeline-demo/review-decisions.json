@@ -1,0 +1,126 @@
+{
+  "input_sha256": "cba63135e9e4f11dfe8fc1b90f0d42342f049a74be490a08e112f025dd596b3f",
+  "scope": "sample",
+  "findings": [
+    {
+      "finding_id": "demo-poe-1",
+      "block_id": "poe-1",
+      "classification": "error",
+      "severity": "minor",
+      "confidence": "high",
+      "decision": "accept",
+      "source_quote": "hearkening to the death watches in the wall.",
+      "target_quote": "к тиканью жуков-точильщиков — «часов смерти» — в стене.",
+      "replacement": "к тиканью жуков-точильщиков в стене.",
+      "decision_reason": "Removes an unrequested dictionary gloss smuggled into first-person narration."
+    },
+    {
+      "finding_id": "demo-poe-2a",
+      "block_id": "poe-2",
+      "classification": "error",
+      "severity": "minor",
+      "confidence": "high",
+      "decision": "accept",
+      "source_quote": "His room was as black as pitch with the thick darkness",
+      "target_quote": "В его комнате было черно, как в смоле, от густого мрака",
+      "replacement": "От густого мрака в его комнате было черно как смоль",
+      "decision_reason": "Repairs contaminated Russian idiom (как в смоле -> как смоль)."
+    },
+    {
+      "finding_id": "demo-poe-2b",
+      "block_id": "poe-2",
+      "classification": "error",
+      "severity": "minor",
+      "confidence": "high",
+      "decision": "accept",
+      "source_quote": "kept pushing it on steadily, steadily.",
+      "target_quote": "продолжал толкать её — плавно, плавно.",
+      "replacement": "продолжал толкать её — мерно, неуклонно.",
+      "decision_reason": "Restores tense obsessive steadiness rather than soft smoothness."
+    },
+    {
+      "finding_id": "demo-poe-2c",
+      "block_id": "poe-2",
+      "classification": "error",
+      "severity": "minor",
+      "confidence": "high",
+      "decision": "accept",
+      "source_quote": "tear up the planks!",
+      "target_quote": "<em>Взломайте доски!</em>",
+      "replacement": "<em>Срывайте половицы!</em>",
+      "decision_reason": "Fixes broken Russian collocation (взломать доски) while preserving protected <em> tags."
+    },
+    {
+      "finding_id": "demo-ops-1a",
+      "block_id": "ops-1",
+      "classification": "error",
+      "severity": "minor",
+      "confidence": "high",
+      "decision": "accept",
+      "source_quote": "Massive flashworm hit,",
+      "target_quote": "Массовое поражение стремительно распространяющимся червём,",
+      "replacement": "Массированная атака флеш-червя,",
+      "decision_reason": "Restores 2 AM engineer spoken urgency instead of textbook phrasing."
+    },
+    {
+      "finding_id": "demo-ops-1b",
+      "block_id": "ops-1",
+      "classification": "error",
+      "severity": "minor",
+      "confidence": "high",
+      "decision": "accept",
+      "source_quote": "All the big Ciscos drop their admin panels on v6 after ten probes",
+      "target_quote": "Все большие маршрутизаторы Cisco сбрасывают интерфейсы управления на v6 после десяти запросов",
+      "replacement": "Все большие «циски» роняют админки на v6 после десяти запросов",
+      "decision_reason": "Reverses false literariness that sanitized spoken sysadmin sociolect."
+    },
+    {
+      "finding_id": "demo-ops-1c",
+      "block_id": "ops-1",
+      "classification": "error",
+      "severity": "minor",
+      "confidence": "high",
+      "decision": "accept",
+      "source_quote": "the IM module",
+      "target_quote": "компонент мгновенных сообщений",
+      "replacement": "модуль для мессенджеров",
+      "decision_reason": "Replaces calqued officialese with idiomatic spoken Russian."
+    },
+    {
+      "finding_id": "demo-ops-2a",
+      "block_id": "ops-2",
+      "classification": "error",
+      "severity": "minor",
+      "confidence": "high",
+      "decision": "accept",
+      "source_quote": "The air smelled and tasted like wet pine, like cold rain, like the open road.",
+      "target_quote": "Запах и вкус воздуха были как у мокрой хвои, как у холодного дождя, как у открытой дороги.",
+      "replacement": "Воздух пах — и был на вкус — как мокрая хвоя, как холодный дождь, как открытая дорога.",
+      "decision_reason": "Unpacks nominalized genitive chain into direct sensory verbs for reading breath."
+    },
+    {
+      "finding_id": "demo-ops-2b",
+      "block_id": "ops-2",
+      "classification": "error",
+      "severity": "major",
+      "confidence": "high",
+      "decision": "accept",
+      "source_quote": "they started to rebuild. Six months later, they started over again.",
+      "target_quote": "они принялись восстанавливать мир. Спустя полгода они снова начали с нуля.",
+      "replacement": "они взялись отстраиваться заново. Спустя полгода им пришлось начать сначала.",
+      "decision_reason": "Removes invented grandiose object (мир) and pleonasm (снова ... с нуля)."
+    },
+    {
+      "finding_id": "demo-ops-3",
+      "block_id": "ops-3",
+      "classification": "preference",
+      "severity": "minor",
+      "confidence": "low",
+      "decision": "reject",
+      "source_quote": "passed the tin mugs around.",
+      "target_quote": "пустила жестяные кружки по кругу.",
+      "replacement": null,
+      "decision_reason": "Natural idiomatic prose; stylistic preference does not warrant touching a sound block."
+    }
+  ]
+}

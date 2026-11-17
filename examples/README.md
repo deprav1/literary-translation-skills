@@ -2,6 +2,8 @@
 
 These short examples were written for this repository. They demonstrate intended review behavior, not a measured translation-quality benchmark.
 
+For a runnable multi-block showcase covering translationese/voice repair, deterministic patching (`apply_review_patch.py`), and EPUB correspondence verification (`verify_epub_edition.py`), see [End-to-end runnable pipeline demo](pipeline-demo/README.md).
+
 ## 1. Uncertainty must remain uncertainty
 
 **Request:** Review these two sentences only.

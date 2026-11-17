@@ -1,0 +1,37 @@
+{
+  "blocks": [
+    {
+      "id": "poe-1",
+      "source": "I kept quite still and said nothing. For a whole hour I did not move a muscle, and in the meantime I did not hear him lie down. He was still sitting up in the bed, listening; just as I have done night after night hearkening to the death watches in the wall.",
+      "target": "Я замер и молчал. Целый час я не шевельнул ни единым мускулом и за всё это время не услышал, чтобы он лёг. Он всё ещё сидел в постели, прислушиваясь; так и я ночь за ночью прислушивался к тиканью жуков-точильщиков — «часов смерти» — в стене.",
+      "protected_tokens": []
+    },
+    {
+      "id": "poe-2",
+      "source": "His room was as black as pitch with the thick darkness (for the shutters were close fastened through fear of robbers), and so I knew that he could not see the opening of the door, and I kept pushing it on steadily, steadily. \"Villains!\" I shrieked, \"dissemble no more! I admit the deed!—tear up the planks!—here, here!\"",
+      "target": "В его комнате было черно, как в смоле, от густого мрака (ставни были наглухо заперты из страха перед грабителями), и потому я знал, что он не может видеть, как открывается дверь, и продолжал толкать её — плавно, плавно. «Злодеи! — закричал я. — Хватит притворяться! Я признаюсь в содеянном! — <em>Взломайте доски!</em> — Здесь, здесь!»",
+      "protected_tokens": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "id": "ops-1",
+      "source": "\"Massive flashworm hit,\" Max rasped at two in the morning. \"All the big Ciscos drop their admin panels on v6 after ten probes, and the IM module is spamming every contact list.\"",
+      "target": "— Массовое поражение стремительно распространяющимся червём, — прохрипел Макс в два часа ночи. — Все большие маршрутизаторы Cisco сбрасывают интерфейсы управления на v6 после десяти запросов, а компонент мгновенных сообщений рассылает спам по всем спискам контактов.",
+      "protected_tokens": []
+    },
+    {
+      "id": "ops-2",
+      "source": "They stepped outside at dawn. The air smelled and tasted like wet pine, like cold rain, like the open road. The next day, they started to rebuild. Six months later, they started over again.",
+      "target": "На рассвете они вышли наружу. Запах и вкус воздуха были как у мокрой хвои, как у холодного дождя, как у открытой дороги. На следующий день они принялись восстанавливать мир. Спустя полгода они снова начали с нуля.",
+      "protected_tokens": []
+    },
+    {
+      "id": "ops-3",
+      "source": "Nobody made speeches. Marta brewed strong tea on the camp stove and passed the tin mugs around.",
+      "target": "Никто не произносил речей. Марта заварила на горелке крепкий чай и пустила жестяные кружки по кругу.",
+      "protected_tokens": []
+    }
+  ]
+}
