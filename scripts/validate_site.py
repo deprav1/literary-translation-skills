@@ -99,7 +99,8 @@ def main():
                 if attr not in {'src','href'} or not value or urlsplit(value).scheme or value.startswith('#'): continue
                 path=(SITE/unquote(urlsplit(value).path)).resolve()
                 assert path.is_relative_to(SITE.resolve()) and path.exists(), value
-    Assets().feed((SITE/'index.html').read_text(encoding='utf8'))
+    for page in SITE.glob('*.html'):
+        Assets().feed(page.read_text(encoding='utf8'))
     for font in (SITE/'assets/fonts').glob('*.woff2'):
         assert font.read_bytes()[:4]==b'wOF2'
     assert len(registry)==36 and methods['voting_fragments']==36

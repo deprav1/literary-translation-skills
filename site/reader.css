@@ -62,6 +62,15 @@ summary:focus-visible, select:focus-visible { outline: 3px solid var(--orange); 
 .hero-actions { gap: 24px; }
 .hero .micro-copy { font-size: 13px; margin: 18px 0 14px; }
 .modern-link { display: inline-block; text-align: left; min-height: 44px; font-size: 14px; }
+.revisions { max-width: 960px; margin-inline: auto; }
+.revisions h1 { font-size: clamp(36px, 5vw, 64px); letter-spacing: -.045em; line-height: 1.08; }
+.revisions .candidate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.revisions .candidate-text { font-size: 17px; line-height: 1.75; }
+.revisions .candidate h3 { font-size: 15px; margin: 0 0 12px; }
+.revisions .candidate p { margin: 0; }
+@media (max-width: 800px) {
+  .revisions .candidate-grid { grid-template-columns: 1fr; }
+}
 .hero-art { height: 400px; }
 .hero-art .paper { top: 28px; }
 .hero-art .paper > span { font-size: 22px; letter-spacing: 0; }
