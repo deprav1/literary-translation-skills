@@ -6,7 +6,8 @@ Public frontend: <https://deprav1.github.io/literary-translation-skills/>.
 
 - `site/` is a buildless HTML/CSS/JS site deployed by GitHub Pages Actions.
 - `site/data.json` holds the current versioned corpus and post-choice attribution. Identity hiding is an interface property; source code is public.
-- The current v6 corpus contains 48 fragments (40 classic excerpts preserved from v5 plus 8 contemporary 2006 excerpts by Cory Doctorow); 44 are vote-eligible because four classic items have identical whitespace-normalized baseline/reviewed outputs. Each local participant receives a deterministic cohort of up to 20 selected from the versioned corpus (eligible contemporary passages first, then classic works); different participant IDs may receive different cohorts. The backend vote allowlist contains only the 44 vote-eligible fragment IDs.
+- The current v6 corpus contains 48 fragments (40 classic excerpts preserved from v5 plus 8 contemporary 2006 excerpts by Cory Doctorow). Of these, 44 are eligible to vote because four classic items have identical whitespace-normalized baseline/reviewed outputs. Each browser receives a deterministic cohort of up to 20, starting with eligible contemporary passages. The v6 allowlist contains the 44 eligible fragment IDs. The catalog also retains allowlists for earlier versions.
+- `site/revisions.html` presents two before-and-after examples from the [quote-guided editing experiment](../evals/sol-patch-20261031/RESULTS.md). Voting rounds and statistics use the frozen corpus.
 - `backend/worker.js` is a separate Cloudflare Worker. D1 stores votes and rate buckets. No browser API credential is needed or included.
 - `backend/catalog.js` is an authoritative candidate allowlist generated from the same corpus. The server does not trust a client-supplied method label.
 - The browser keeps a random participant ID, candidate order, and chosen votes in localStorage. The server stores only its dataset-scoped HMAC key.
@@ -24,8 +25,6 @@ See [content provenance and privacy](../site/CONTENT.md), the [generation record
 6. Validate packaging, source/translation anchors, stage coverage, artifact hashes and the frontend/backend catalogs. Deploy the matching backend before the frontend, and keep historical identities usable for erasure.
 
 The baseline receives no skill instructions. Craft receives a source-linked plan, glossary and pilot calibration; QA receives that craft draft and source context. Evaluation sees anonymized frozen AI outputs only and does not select which generation to publish. No generator receives historical Russian text. Runtime isolation cannot exclude prior model training on these public works. This is a workflow comparison with different call counts, not a controlled estimate of a skill text's isolated effect.
-
-The reading interface supports previous-round and numbered navigation, skips without votes, text-size controls and single-column layout. A skipped item remains available; it never enters the shared counter. Statistics use declared `workId` values. Distinct-browser counts are shown only for the whole dataset. `resultsViewedAt` and later choices' `resultsSeenBeforeChoice` remain local, so aggregate results cannot be filtered by that exposure.
 
 ## Deploying your own backend
 

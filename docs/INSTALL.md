@@ -69,7 +69,7 @@ Availability refresh is host-dependent: use a new turn/session or restart the ap
 
 For Codex's conventional user directory, the default is `$CODEX_HOME/skills` or `~/.codex/skills`. If your host documents a different location, follow that host's instructions.
 
-Validate a manually copied skill without installing anything else:
+From a repository clone, validate a manually copied skill at its installed path:
 
 ```sh
 python scripts/validate.py --skill /path/to/installed/literary-translation-qa

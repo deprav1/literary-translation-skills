@@ -7,6 +7,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_DIR = ROOT / 'skills' / 'epub-translation-production'
@@ -19,7 +20,7 @@ SPEC.loader.exec_module(VERIFIER)
 def build_epub(path: Path, *, compress_mimetype: bool = False, mimetype_first: bool = True,
                lang: str = 'ru', ch1_body: str | None = None, ch2_body: str | None = None,
                extra_files: dict[str, bytes] | None = None,
-               extra_manifest: str = '') -> Path:
+               extra_manifest: str = '', css: bytes = b'body { margin: 1em; }\n') -> Path:
     ch1 = ch1_body or (
         '<p><em>Первая</em> строка со <a id="ref1" href="ch2.xhtml#fn1">сноской</a>.</p>'
         '<p>Вторая строка.</p>'
@@ -68,7 +69,7 @@ def build_epub(path: Path, *, compress_mimetype: bool = False, mimetype_first: b
             '<head><title>2</title><link rel="stylesheet" href="style.css"/></head>'
             f'<body>{ch2}</body></html>'
         ).encode('utf8'), zipfile.ZIP_DEFLATED),
-        ('OEBPS/style.css', b'body { margin: 1em; }\n', zipfile.ZIP_DEFLATED),
+        ('OEBPS/style.css', css, zipfile.ZIP_DEFLATED),
     ]
     if extra_files:
         for name, data in extra_files.items():
@@ -164,6 +165,73 @@ class EpubEditionVerifierTests(unittest.TestCase):
             r_merged = VERIFIER.verify_epub(epub, blocks_pack=merged)
             self.assertTrue(r_merged['ok'], r_merged['errors'])
             self.assertEqual(r_merged['blocks_verified'], 2)
+
+    def test_css_only_cli_accepts_stylesheet_and_rejects_extra_text(self):
+        with tempfile.TemporaryDirectory() as temp:
+            tmp = Path(temp)
+            first = '<p><em>Первая</em> строка со <a id="ref1" href="ch2.xhtml#fn1">сноской</a>.</p>'
+            last = '<p>Вторая строка.</p>'
+            baseline = build_epub(tmp / 'approved.epub', ch1_body=first + last)
+            updated = b'body { margin: 2em; }\n'
+            styled = build_epub(tmp / 'styled.epub', ch1_body=first + last, css=updated)
+            added_text = build_epub(
+                tmp / 'added-text.epub', ch1_body=first + '<p>Старый черновик.</p>' + last,
+                css=updated,
+            )
+            blocks_path = tmp / 'blocks.json'
+            blocks = {
+                'blocks': [
+                    {'id': 'first', 'target': 'Первая строка со сноской.'},
+                    {'id': 'last', 'target': 'Вторая строка.'},
+                ]
+            }
+            blocks_path.write_text(json.dumps(blocks, ensure_ascii=False), encoding='utf8')
+
+            for epub, expected_code in ((styled, 0), (added_text, 1)):
+                with self.subTest(epub=epub.name):
+                    done = subprocess.run(
+                        [sys.executable, str(SCRIPT), '--epub', str(epub), '--blocks', str(blocks_path),
+                         '--source-epub', str(baseline), '--css-only'],
+                        capture_output=True, encoding='utf8',
+                    )
+                    self.assertEqual(done.returncode, expected_code, done.stderr)
+                    report = json.loads(done.stdout)
+                    self.assertEqual(report['blocks_verified'], 2)
+                    self.assertEqual(report['css_only_verified'], expected_code == 0)
+                    if expected_code:
+                        self.assertIn('CSS-only update changed OEBPS/ch1.xhtml', report['errors'])
+
+    def test_css_only_requires_baseline_and_preserves_file_set(self):
+        with tempfile.TemporaryDirectory() as temp:
+            tmp = Path(temp)
+            baseline = build_epub(tmp / 'approved.epub', extra_files={'OEBPS/old.css': b''})
+            candidate = build_epub(tmp / 'styled.epub', extra_files={'OEBPS/new.css': b''})
+
+            missing_baseline = VERIFIER.verify_epub(candidate, css_only=True)
+            self.assertFalse(missing_baseline['ok'])
+            self.assertIn('--css-only requires --source-epub', missing_baseline['errors'])
+
+            changed_files = VERIFIER.verify_epub(candidate, source_epub=baseline, css_only=True)
+            self.assertFalse(changed_files['ok'])
+            self.assertIn('CSS-only update removed OEBPS/old.css', changed_files['errors'])
+            self.assertIn('CSS-only update added OEBPS/new.css', changed_files['errors'])
+
+    def test_css_only_rejects_baseline_changed_after_comparison(self):
+        with tempfile.TemporaryDirectory() as temp:
+            tmp = Path(temp)
+            baseline = build_epub(tmp / 'approved.epub')
+            candidate = build_epub(tmp / 'styled.epub', css=b'body { margin: 2em; }\n')
+            compare = VERIFIER._check_css_only
+
+            def compare_then_replace(source_epub, archive, manifest, errors):
+                compare(source_epub, archive, manifest, errors)
+                build_epub(source_epub, css=b'body { margin: 3em; }\n')
+
+            with patch.object(VERIFIER, '_check_css_only', side_effect=compare_then_replace):
+                report = VERIFIER.verify_epub(candidate, source_epub=baseline, css_only=True)
+            self.assertFalse(report['ok'])
+            self.assertFalse(report['css_only_verified'])
+            self.assertIn(f'EPUB changed during CSS-only verification: {baseline}', report['errors'])
 
     def test_source_epub_protection_and_standalone_cli_no_overwrite(self):
         with tempfile.TemporaryDirectory() as temp:

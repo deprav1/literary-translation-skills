@@ -32,6 +32,8 @@ Reconcile expected source block IDs with accepted output IDs before assembling. 
 
 Use the [release-record template](references/release-record.json) when producing an edition. An optional standalone [edition verifier](scripts/verify_epub_edition.py) checks OCF packaging, links, fragments, empty emphasis, and ordered block correspondence; see [edition verification](references/edition-verification.md). No validator bundled with this repository replaces EPUBCheck or your book-specific checks.
 
+When updating only existing stylesheets, run the verifier with `--css-only --source-epub` and use the approved translated EPUB as the baseline. This checks that the set of packaged files and every non-stylesheet file stay intact.
+
 ## Design and reading aloud
 
 Inspect real renders of the beginning, middle, ending, navigation, and difficult pages: poetry, tables, letters, illustrations. Check narrow and wide screens and enlarged text. Look at actual screenshots; zero measured overflow does not establish good typography.

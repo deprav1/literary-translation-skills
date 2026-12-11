@@ -95,6 +95,8 @@ A new edition gets a separate output path, an input/output hash link, and the ex
 
 Check reading order, navigation, all internal targets, notes, media, metadata, and meaningful emphasis. Run [verify_epub_edition.py](../skills/epub-translation-production/scripts/verify_epub_edition.py) against the built `.epub` and accepted blocks JSON (`--blocks`), then inspect actual renders at narrow and wide widths and with larger text. Poetic columns require a deliberate adaptation, not a blanket CSS rule.
 
+For a pass limited to existing stylesheets, also use `--css-only --source-epub <approved-translated.epub>`. This compares every other packaged file byte for byte against the approved edition.
+
 ## Evidence levels
 
 | Stage | Evidence | What it does not prove |

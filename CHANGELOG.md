@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added stylesheet-only EPUB verification against an approved translated edition. It compares all other packaged files byte for byte and rechecks both archive hashes before reporting success.
+- Updated the public pilot documentation to link both generation runs and the separately published revisions. Clarified standalone skill validation and D1 setup.
+
 ## 0.6.0 — 2026-11-17
 
 - Added voice authenticity, aloud reading-flow checks, lexical collocation (`сочетаемость`), sociolect preservation, and anti-false-literariness rules across `literary-translation-craft`, `literary-translation-qa`, and `literary-translation-evaluation` (`rubric.md`), plus aligned `review-decision.json` directly with `apply_review_patch.py`.

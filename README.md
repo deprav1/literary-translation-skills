@@ -10,9 +10,11 @@
 
 ## Try the blind translation test
 
-**[Без лица — read three versions, choose, then reveal the translators](https://deprav1.github.io/literary-translation-skills/).** A 48-fragment corpus including Cory Doctorow’s 2006 “When Sysadmins Ruled the Earth” with deterministic cohorts of 20, two AI voting conditions, published translations, and a shared vote counter. No account required. Read the [methodology, text licenses, and data policy](site/CONTENT.md). It is an open preference pilot, not proof of general model or translator quality.
+**[Без лица — read three versions, choose, then reveal the translators](https://deprav1.github.io/literary-translation-skills/).** The corpus contains 48 fragments, including eight from Cory Doctorow’s 2006 “When Sysadmins Ruled the Earth”. Of these, 44 are eligible for voting. Each browser receives a deterministic cohort of up to 20 with two AI versions, a published translation, and a shared vote counter. No account required. Read the [methodology, text licenses, and data policy](site/CONTENT.md). It is an open preference pilot, not proof of general model or translator quality.
 
-The current AI candidates were regenerated in fresh Sol sessions with identical English context: a short request, planned craft, and craft followed by QA editing. See the [execution record](site/research/fresh-v5/record.json). Reference translations were not supplied to these runs; prior model training remains outside this control.
+The [classic batch](site/research/fresh-v5/record.json) and [contemporary batch](site/research/fresh-modern-20261030/record.json) each used fresh Sol sessions and the same English source context across conditions within that batch. Voting compares a short-request translation, a planned craft translation after QA, and a published translation. The intermediate craft drafts are available in the run records. Reference translations were not supplied to the model during generation; prior model training remains outside this control.
+
+The [before-and-after revisions](https://deprav1.github.io/literary-translation-skills/revisions.html) show two local corrections from a separate editing experiment.
 
 Translate a scene without flattening its voice. Review a paragraph without inventing errors. Produce an EPUB without mistaking valid XML for a good translation.
 

@@ -70,6 +70,14 @@ def _localname(tag: str) -> str:
     return tag.rsplit('}', 1)[-1].lower()
 
 
+def _file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def _resolve_archive_path(base_file: str, raw_path: str) -> str | None:
     if not raw_path or raw_path.startswith('/'):
         return None
@@ -137,14 +145,44 @@ def _check_blocks(blocks_pack: dict, spine_text: str, errors: list[str]) -> int:
     return verified
 
 
+def _check_css_only(
+    source_epub: Path,
+    candidate: zipfile.ZipFile,
+    manifest: dict[str, dict],
+    errors: list[str],
+) -> None:
+    stylesheets = {
+        item['path'] for item in manifest.values()
+        if item['media_type'] == 'text/css' and (item['path'] or '').lower().endswith('.css')
+    }
+    try:
+        with zipfile.ZipFile(source_epub, 'r') as source:
+            source_names = source.namelist()
+            if len(set(source_names)) != len(source_names):
+                errors.append('Duplicate ZIP entry in CSS-only baseline EPUB')
+                return
+            before = {info.filename for info in source.infolist() if not info.is_dir()}
+            after = {info.filename for info in candidate.infolist() if not info.is_dir()}
+            for path in sorted(before - after):
+                errors.append(f'CSS-only update removed {path}')
+            for path in sorted(after - before):
+                errors.append(f'CSS-only update added {path}')
+            for path in sorted(before & after):
+                if source.read(path) != candidate.read(path) and path not in stylesheets:
+                    errors.append(f'CSS-only update changed {path}')
+    except (zipfile.BadZipFile, OSError, RuntimeError) as exc:
+        errors.append(f'Failed comparing CSS-only update with baseline EPUB: {exc}')
+
+
 def verify_epub(
     epub_path: Path,
     *,
     source_epub: Path | None = None,
     expected_lang: str | None = None,
     blocks_pack: dict | None = None,
+    css_only: bool = False,
 ) -> dict:
-    """Verify OCF/ZIP container, OPF, internal links, emphasis and optional blocks."""
+    """Verify the EPUB, with optional block and stylesheet-only comparisons."""
     errors: list[str] = []
     epub_sha256: str | None = None
     source_sha256: str | None = None
@@ -157,17 +195,19 @@ def verify_epub(
     if not epub_path.is_file():
         errors.append(f'EPUB file not found: {epub_path}')
     else:
-        epub_sha256 = hashlib.sha256(epub_path.read_bytes()).hexdigest()
+        epub_sha256 = _file_sha256(epub_path)
 
     if source_epub is not None:
         if not source_epub.is_file():
             errors.append(f'Source EPUB file not found: {source_epub}')
         else:
-            source_sha256 = hashlib.sha256(source_epub.read_bytes()).hexdigest()
+            source_sha256 = _file_sha256(source_epub)
             if epub_path.resolve() == source_epub.resolve():
                 errors.append('Output EPUB path must differ from source EPUB')
             elif epub_sha256 is not None and epub_sha256 == source_sha256:
                 errors.append('Output EPUB bytes match source EPUB unchanged')
+    elif css_only:
+        errors.append('--css-only requires --source-epub')
 
     if epub_sha256 is not None:
         if not zipfile.is_zipfile(epub_path):
@@ -205,6 +245,8 @@ def verify_epub(
                         spine_items = len(spine_idrefs)
                         parsed_docs, doc_ids = _parse_xml_items(zf, manifest, archive_names, errors)
                         links_checked = _check_xhtml_items(manifest, parsed_docs, doc_ids, archive_names, errors)
+                        if css_only and source_epub is not None and source_sha256 is not None:
+                            _check_css_only(source_epub, zf, manifest, errors)
                         if blocks_pack is not None:
                             spine_parts = []
                             for idref in spine_idrefs:
@@ -220,6 +262,14 @@ def verify_epub(
             except (zipfile.BadZipFile, OSError) as exc:
                 errors.append(f'Failed reading EPUB archive: {exc}')
 
+    if css_only and not errors and source_epub is not None:
+        for path, initial_hash in ((epub_path, epub_sha256), (source_epub, source_sha256)):
+            try:
+                if _file_sha256(path) != initial_hash:
+                    errors.append(f'EPUB changed during CSS-only verification: {path}')
+            except OSError as exc:
+                errors.append(f'Failed rechecking EPUB after CSS-only verification: {exc}')
+
     return {
         'ok': not errors,
         'epub_sha256': epub_sha256,
@@ -229,6 +279,7 @@ def verify_epub(
         'spine_items': spine_items,
         'internal_links_checked': links_checked,
         'blocks_verified': blocks_verified,
+        'css_only_verified': css_only and not errors,
         'errors': errors,
         'epubcheck_run': False,
         'visual_render_verified': False,
@@ -413,6 +464,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--epub', type=Path, required=True)
     parser.add_argument('--source-epub', type=Path)
+    parser.add_argument('--css-only', action='store_true',
+                        help='allow changes only to existing manifest stylesheets in --source-epub')
     parser.add_argument('--expected-lang')
     parser.add_argument('--blocks', type=Path)
     parser.add_argument('--report-out', type=Path)
@@ -430,6 +483,7 @@ def main() -> int:
             source_epub=args.source_epub,
             expected_lang=args.expected_lang,
             blocks_pack=blocks_pack,
+            css_only=args.css_only,
         )
         encoded = (json.dumps(report, ensure_ascii=False, indent=2) + '\n').encode('utf8')
         if args.report_out is not None:
