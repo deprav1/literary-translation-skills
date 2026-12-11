@@ -23,7 +23,7 @@ def build_stages() -> list[tuple[str, list[str]]]:
         ('eval_budget_repeat', [sys.executable, 'scripts/verify_budget_repeat.py', '--published']),
         ('eval_targeted', [sys.executable, 'scripts/validate_targeted_trial.py']),
         ('eval_sol_patch', [sys.executable, 'scripts/sol_patch_trial.py', 'verify']),
-        ('eval_sol_guided', [sys.executable, 'scripts/sol_guided_patch.py', 'verify']),
+        ('eval_sol_guided', [sys.executable, 'scripts/verify_sol_guided_replay.py']),
     ]
 
 

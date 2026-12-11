@@ -4,6 +4,7 @@
 
 - Added stylesheet-only EPUB verification against an approved translated edition. It compares all other packaged files byte for byte and rechecks both archive hashes before reporting success.
 - Updated the public pilot documentation to link both generation runs and the separately published revisions. Clarified standalone skill validation and D1 setup.
+- Made the quote-guided Sol replay independent of manifest enumeration order when totaling API-equivalent costs. Frozen experiment files retain their original checksums.
 
 ## 0.6.0 — 2026-11-17
 

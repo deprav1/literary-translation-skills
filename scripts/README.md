@@ -12,6 +12,7 @@ This directory contains repository validators, blind-test corpus tools, and arch
 | [check_all.py](check_all.py) | Unified one-command runner for packaging, site, Python/Node tests, and frozen eval replays (`--fast` / `--only`) |
 | [validate.py](validate.py) | Validates skill metadata, standalone link boundaries, MIT notices, and repository hygiene |
 | [validate_site.py](validate_site.py) | Verifies the `blind-v6` corpus, generation records, HTML asset links, and `backend/catalog.js` parity |
+| [verify_sol_guided_replay.py](verify_sol_guided_replay.py) | Replays the frozen quote-guided Sol check with order-independent cost totals on Python 3.10+ |
 
 ## 2. Blind-test corpus and reader-stats tools
 
